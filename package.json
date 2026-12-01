@@ -1,6 +1,6 @@
 {
   "name": "arud",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Arabic prosody (arud) in JavaScript: scan a voweled verse, find the bahr and its feet, report the qafiya. No dependencies.",
   "type": "module",
   "main": "./dist/arud.esm.js",
@@ -10,7 +10,7 @@
     ".": "./dist/arud.esm.js"
   },
   "files": [
-    "dist",
+    "fonts", "dist",
     "src",
     "test",
     "demo",
