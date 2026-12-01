@@ -21,6 +21,7 @@
     "score.mjs",
     "score2.mjs",
     "score3.mjs",
+    "DATA.md",
     "build.mjs"
   ],
   "scripts": {
@@ -42,6 +43,6 @@
   "author": "جمال أيمن",
   "license": "Apache-2.0",
   "devDependencies": {
-    "esbuild": "^0.25.12"
+    "esbuild": "^0.25.0"
   }
 }
