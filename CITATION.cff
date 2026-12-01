@@ -3,7 +3,7 @@ message: "If you use Arud, please cite it as below."
 title: "Arud: Arabic prosody (arud) in JavaScript"
 abstract: "Scans a voweled Arabic verse, names its bahr, shows the feet and reports the qafiya. Experimental."
 type: software
-version: 0.2.0
+version: 0.2.1
 date-released: 2026-12-01
 license: Apache-2.0
 repository-code: "https://github.com/gamal215/arud"
