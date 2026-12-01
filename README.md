@@ -137,3 +137,7 @@ Apache-2.0. Copyright 2026 جمال أيمن (Gamal Ayman). See `LICENSE` and `N
 You can use it, change it and ship it inside closed products. Keep the copyright notice and the `NOTICE` file, and say what you changed.
 
 To cite it, `CITATION.cff` is in the repository root.
+
+## الخطوط (الإصدار 0.2.0)
+
+العرض التجريبي فيه منتقي خط: أميري، أميري قرآن، نوتو نسخ، أو خط النظام. الخطوط مجمّعة في `fonts/` فتعمل دون اتصال، وتحت SIL Open Font License 1.1 (انظر `NOTICE` و`fonts/OFL.txt`). الاختيار يُحفظ في المتصفح فقط. لا تغيير في الشيفرة أو النتائج.
