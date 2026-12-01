@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use Arud, please cite it as below."
+title: "Arud: Arabic prosody (arud) in JavaScript"
+abstract: "Scans a voweled Arabic verse, names its bahr, shows the feet and reports the qafiya. Experimental."
+type: software
+version: 0.1.0
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/gamal215/arud"
+authors:
+  - family-names: Ayman
+    given-names: Gamal
+    orcid: "https://orcid.org/0009-0009-6853-7174"
+keywords:
+  - arabic
+  - prosody
+  - arud
+  - poetry
+  - meter
