@@ -1,0 +1,47 @@
+{
+  "name": "arud",
+  "version": "0.1.0",
+  "description": "Arabic prosody (arud) in JavaScript: scan a voweled verse, find the bahr and its feet, report the qafiya. No dependencies.",
+  "type": "module",
+  "main": "./dist/arud.esm.js",
+  "module": "./dist/arud.esm.js",
+  "unpkg": "./dist/arud.min.js",
+  "exports": {
+    ".": "./dist/arud.esm.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "test",
+    "demo",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CITATION.cff",
+    "score.mjs",
+    "score2.mjs",
+    "score3.mjs",
+    "build.mjs"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/test.mjs",
+    "score:bohoor": "node score.mjs",
+    "score:mizan": "node score2.mjs",
+    "score:thin": "node score3.mjs"
+  },
+  "keywords": [
+    "arabic",
+    "arud",
+    "prosody",
+    "poetry",
+    "meter",
+    "bahr",
+    "qafiya"
+  ],
+  "author": "جمال أيمن",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}
