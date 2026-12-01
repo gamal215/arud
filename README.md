@@ -54,8 +54,6 @@ Only the test half is an honest estimate of the engine as it stands: 18 of 26, a
 
 Across the held-out set and the bohoor test half together (40 verses never used to adjust a rule) it is 31 right, 78%.
 
-`dev2.mjs` scores 60 of 77 verses from mizanalarab.com. It is a diagnostic set, not a measurement: the site prints the two halves joined with no space, so the script picks the seam using the declared bahr.
-
 Coverage, so the numbers above are not read as more than they are (bohoor + mizan + thin):
 
 | Bahr | Verses | Bahr | Verses |
