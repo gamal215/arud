@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>عروض | Arud demo</title>
 <style>
-body{font-family:"Amiri","Noto Naskh Arabic",serif;max-width:640px;margin:1rem auto;padding:0 1rem;background:#f4faf6;color:#16352a;font-size:1.2rem}
+body{font-family:var(--font);max-width:640px;margin:1rem auto;padding:0 1rem;background:#f4faf6;color:#16352a;font-size:1.2rem}
 h1{font-size:1.6rem;margin:.3rem 0}p.s{margin:0 0 .6rem;color:#4b6b5c;font-size:1rem}
 textarea{width:100%;box-sizing:border-box;padding:.7rem;font:inherit;line-height:2;border:2px solid #2f8f63;border-radius:10px;min-height:5.5rem}
 button{font:inherit;font-size:1rem;padding:.5rem 1.2rem;border:0;background:#2f8f63;color:#fff;border-radius:10px;margin:.5rem 0;cursor:pointer}
@@ -19,20 +19,23 @@ button{font:inherit;font-size:1rem;padding:.5rem 1.2rem;border:0;background:#2f8
 .foot b{display:block;font-size:.95rem}.foot span{font-size:1.05rem}.foot small{display:block;font-family:monospace;font-size:.7rem;color:#6b8577;direction:ltr}
 .warn{background:#fff4d6;color:#6b4e00;border-radius:8px;padding:.4rem .7rem;font-size:.95rem;margin:.4rem 0}
 </style>
+<link rel="stylesheet" href="../fonts/fonts.css">
 </head>
 <body>
 <h1>عروض</h1>
+<div style="text-align:center;font-size:.9rem;margin:.3rem 0"><label for="fontpick">الخط</label> <select id="fontpick"></select></div>
 <p class="s">الصق بيتًا مشكولًا، والشطرين تفصل بينهما ***</p>
 <textarea id="v">قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ وَمَنْزِلِ *** بِسِقْطِ اللِّوَى بَيْنَ الدَّخُولِ فَحَوْمَلِ</textarea>
 <button id="go">اقرأ البحر</button>
 <div id="out"></div>
+<script src="../fonts/picker.js"></script>
 <script src="../dist/arud.min.js"></script>
 <script>
 var v=document.getElementById('v'),out=document.getElementById('out');
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function render(){
   var r=Arud.analyze(v.value),h='';
-  h+='<div class="card"><div class="big">'+(r.matched?r.meter+' ('+r.form+')':'لم أتعرف على بحر')+'</div>';
+  h+='<div class="card"><div class="big">'+(r.matched?r.meter+' «'+r.form+'»':'لم أتعرف على بحر')+'</div>';
   h+='<div class="bar"><i style="width:'+Math.round(r.confidence*100)+'%"></i></div><div class="muted">الثقة '+Math.round(r.confidence*100)+'%'+(r.matched?'':' ، الأقرب: '+r.closest)+'</div>';
   if(r.warning)h+='<div class="warn">'+r.warning+'</div>';
   if(r.ambiguous&&r.matched)h+='<div class="warn">النتيجة غير حاسمة، والأقرب أيضًا: '+r.candidates.slice(1,3).map(function(c){return c.meter}).join(' أو ')+'</div>';
@@ -43,10 +46,10 @@ function render(){
   });
   h+='<div class="card"><div class="muted">المرشحون وأين يتعثّر كل واحد</div>'+r.candidates.map(function(c){
     var br=[].concat(c.sadr?c.sadr.broken:[],c.ajz?c.ajz.broken:[]).map(function(x){return x.foot}).join(' ، ');
-    return '<div>'+c.meter+' ('+c.form+') — '+c.distance+' اختلاف'+(br?' ، تعثّر: '+br:'')+'</div>';
+    return '<div>'+c.meter+' «'+c.form+'» — '+c.distance+' اختلاف'+(br?' ، تعثّر: '+br:'')+'</div>';
   }).join('')+'</div>';
   var q=r.qafiya;
-  if(q)h+='<div class="card"><b>القافية:</b> '+esc(q.text)+'<div class="muted">الروي: '+q.rawi+(q.vowel?' ('+q.vowel+')':'')+' ، '+q.type+(q.wasl?' ، الوصل: '+q.wasl:'')+'</div></div>';
+  if(q)h+='<div class="card"><b>القافية:</b> '+esc(q.text)+'<div class="muted">الروي: '+q.rawi+(q.vowel?' «'+q.vowel+'»':'')+' ، '+q.type+(q.wasl?' ، الوصل: '+q.wasl:'')+'</div></div>';
   out.innerHTML=h;
 }
 document.getElementById('go').onclick=render;render();
