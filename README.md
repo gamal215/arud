@@ -45,8 +45,8 @@ The sets are kept apart on purpose. Only the last two columns of the table matte
 | --- | --- | --- | --- |
 | Tuning set (`test/verses.mjs`) | 21 | 21 | typed from memory; rules were fixed while looking at it |
 | Held-out set (`test/heldout.mjs`) | 14 | 13 | added after tuning, never used to adjust rules |
-| Bohoor set, dev half (`test/bohoor.mjs`) | 26 | 26 | copied from bohoor.net; used to diagnose this round |
-| Bohoor set, test half (`test/bohoor.mjs`) | 26 | 18 | copied from bohoor.net; not looked at while changing rules |
+| Bohoor set, dev half (`test/bohoor.mjs`) | 26 | 26 | copied from bohoor.net (see DATA.md); used to diagnose this round |
+| Bohoor set, test half (`test/bohoor.mjs`) | 26 | 18 | copied from bohoor.net (see DATA.md); not looked at while changing rules |
 | Mizan set (`test/mizan.mjs`) | 16 | 15 | copied from mizanalarab.com; added after the tuning, so not held out |
 | Thin-meter set (`test/thin.mjs`) | 9 | 9 | more المضارع and المقتضب verses from the same source; also not held out |
 
@@ -127,6 +127,10 @@ npm run score:bohoor   # the 52-verse bohoor set, dev and test halves
 npm run score:mizan    # the 16-verse mizan set
 npm run score:thin     # the 9 extra المضارع and المقتضب verses
 ```
+
+## Test data
+
+Where each test verse came from, and which have a named poet, is in `DATA.md`. 43 of the 52 bohoor verses and all 25 mizan/thin verses have no identified author yet, and are due to be replaced.
 
 ## License
 
