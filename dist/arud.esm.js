@@ -14,6 +14,9 @@ const LETTER = /[\u0621-\u063A\u0641-\u064A\u0671]/;
 // words whose long vowel is not written: index of the letter after which a long vowel is pronounced
 const WASL_NOUN = /^(?:ابن|ابنة|ابنت|امرؤ|امرئ|امرأ|اسم|اثن|است)/;
 const SILENT_ALIF = { هذا: 0, هذي: 0, هذه: 0, هذان: 0, ذلك: 0, ذلكم: 0, لكن: 0, إله: 1, الرحمن: 4, أولئك: 2, هؤلاء: 0 };
+// Words written with a letter that the reader leaves out: the waw of أولئك, the alif of مائة and the
+// spare waw of عمرو. أولئك is read أُوْلَٰئِكَ, so its long a comes from the dagger alif over the lam.
+const SILENT_LETTER = { أولئك: 1, أولئكم: 1, أولئكِ: 1, مائة: 1, عمرو: 3, عمروٍ: 3 };
 
 const clusters = (word) => {
   const out = [];
@@ -71,6 +74,7 @@ export const scan = (text, opt) => {
       if (plain in SILENT_ALIF) L[SILENT_ALIF[plain]].dag = 1;
       else if (plain.length <= 5 && /لله$/.test(plain)) L[plain.length - 2 < L.length ? L.length - 2 : 0].dag = 1;
     }
+    if (plain in SILENT_LETTER && L[SILENT_LETTER[plain]]) L[SILENT_LETTER[plain]].skip = 1;
     for (let i = 0; i < L.length; i++) {
       const l = L[i], p = L[i - 1], c = l.c;
       if (l.skip) continue;
@@ -94,8 +98,14 @@ export const scan = (text, opt) => {
         continue;
       }
       if (i > 0 && 'اى'.includes(c) && l.t === 'a') { push(0, 'ن', { tan: 1 }); continue; }
-      if (i > 0 && bare(l) && 'اىوي'.includes(c) && !('وي'.includes(c) && L[i + 1] && L[i + 1].c === 'ا' && bare(L[i + 1]))) {
-        if (c === 'ا' && p.c === 'و' && bare(p) && i === L.length - 1 && i >= 2) continue; // silent alif of waw al-jama'a
+      if (i > 0 && bare(l) && 'اىوي'.includes(c)) {
+        const nx0 = L[i + 1];
+        const beforeAlif = nx0 && nx0.c === 'ا' && bare(nx0);
+        // The alif of waw al-jama'a (بَنَوا، عاهَدوا) is written but not pronounced: the waw is the long
+        // vowel and the alif is dropped below. Any other و/ي before a bare alif is a consonant (تَوَاصَل، أَيَا).
+        const wawJamaa = c === 'و' && beforeAlif && i + 1 === L.length - 1;
+        if (beforeAlif && !wawJamaa) { push(1, c, { vow: 'a', guess: 1 }); continue; }
+        if (c === 'ا' && p.c === 'و' && bare(p) && i === L.length - 1 && i >= 2) continue;
         push(0, c, { mad: 1 });
         continue;
       }

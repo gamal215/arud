@@ -8,6 +8,7 @@ import { scan, analyze, splitVerse, meters } from '../src/index.js';
 import { verses } from './verses.mjs';
 import { heldout } from './heldout.mjs';
 import { thin } from './thin.mjs';
+import { verify } from './verify.mjs';
 
 test('scan: basic rules', () => {
   assert.equal(scan('كَتَبَ').bits, '1110');       // three voweled letters + final virtual sakin
@@ -27,6 +28,19 @@ test('scan: unwritten alif in هذا and الله', () => {
   assert.equal(scan('هَذَا').bits, '1010');
   assert.equal(scan('لِلَّهِ').bits, '101010');
 });
+test('scan: waw al-jamaa is a long vowel and its alif is silent', () => {
+  assert.equal(scan('بَنَوا').bits, '110');
+  assert.equal(scan('عَاهَدُوا').bits, '10110');
+});
+test('scan: letters written but not read', () => {
+  assert.equal(scan('أُولَئِكَ').bits, '110110');  // the waw is silent, the long a is over the lam
+  assert.equal(scan('مِائَة').bits, '110');        // the alif is silent
+  assert.equal(scan('عَمْرٌو').bits, '1010');      // the spare waw is silent
+});
+test('scan: waw and ya before a bare alif inside a word stay consonants', () => {
+  assert.equal(scan('تَوَاصَلَ').bits, '110110');
+  assert.equal(scan('أَيَا').bits, '110');
+});
 test('splitVerse', () => {
   assert.deepEqual(splitVerse('أ *** ب'), ['أ', 'ب']);
   assert.deepEqual(splitVerse('أ\nب'), ['أ', 'ب']);
@@ -41,6 +55,10 @@ test('tuning set: bahr', () => {
 test('held-out set: bahr (at least 12 of 14)', () => {
   const r = run(heldout);
   assert.ok(r.filter(Boolean).length >= 12, r.join());
+});
+test('verification set: bahr (at least 6 of 10)', () => {
+  const r = verify.map(([k, , v]) => analyze(v).key === k);
+  assert.ok(r.filter(Boolean).length >= 6, r.join());
 });
 test('rawi on the tuning set', () => {
   verses.forEach(([, , v, rawi]) => assert.equal(analyze(v).qafiya.rawi, rawi, v));
