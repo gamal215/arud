@@ -1,5 +1,7 @@
 # Arud (عروض)
 
+> Part of a set of small, dependency-free Arabic tools: **[أدوات عربية](https://gamal215.github.io/arabic-tools/)**.
+
 > **Experimental.** A first working version, still being improved. On 26 voweled verses it had never seen it names the right bahr 20 times, and on 24 further verses it has never seen it gets 20. Treat its answer as a suggestion to check, not as authority. This file says exactly where it fails and why.
 
 Arabic prosody in JavaScript. Give it a voweled verse and it scans the letters into mutaharrik/sakin, matches the 16 bohur with their usual zihafat and 'ilal, names the feet, shows where the meter breaks, and reports the qafiya. No dependencies. About 15.6 KB minified (about 4.5 KB gzipped). Works in the browser and in Node.
