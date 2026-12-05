@@ -1,4 +1,5 @@
 # Arud (عروض)
+[العربية](README.ar.md)
 
 > Part of a set of small, dependency-free Arabic tools: **[أدوات عربية](https://gamal215.github.io/arabic-tools/)**.
 
