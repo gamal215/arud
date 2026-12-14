@@ -1,4 +1,7 @@
 # Arud (عروض)
+
+![Experimental Arabic prosody (arud) in JavaScript: scan a voweled verse, find the bahr and its feet, report the qafiya. No dependencies. — نسخة تجريبية](assets/screenshot.png)
+
 [العربية](README.ar.md)
 
 > Part of a set of small, dependency-free Arabic tools: **[أدوات عربية](https://gamal215.github.io/arabic-tools/)**.
